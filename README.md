@@ -14,7 +14,7 @@ Additional views: [Desktop welcome](docs/screenshots/wpf-welcome.png), [desktop 
 
 ### 1. Install the tools
 
-- **Visual Studio Community** with the **.NET desktop development** and **ASP.NET and web development** workloads. Include **IIS Express** and the **.NET Framework 4.7.2 targeting pack**. Both projects target .NET Framework 4.7.2. If Visual Studio cannot find its reference assemblies, install the corresponding Developer Pack. [Developer Pack guide](https://learn.microsoft.com/en-us/dotnet/framework/install/guide-for-developers)
+- **Visual Studio Community** with the **.NET desktop development** and **ASP.NET and web development** workloads. Include **IIS Express** and the **.NET Framework 4.7.2 targeting pack**. If Visual Studio cannot find its reference assemblies, install the corresponding Developer Pack. [Developer Pack guide](https://learn.microsoft.com/en-us/dotnet/framework/install/guide-for-developers)
 - **SQL Server 2025 Standard Developer**. Select **Basic** for a local default instance. The verified setup uses `localhost` with Windows Authentication. [SQL Server downloads](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
 - **Microsoft ODBC Driver 18 for SQL Server** for the web app. [ODBC driver download](https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server)
 - **SQL Server Management Studio (SSMS)** to initialize and inspect the database. The **SSMS Core Components** installation is sufficient. [SSMS installation guide](https://learn.microsoft.com/en-us/ssms/install/install)
@@ -28,8 +28,6 @@ Additional views: [Desktop welcome](docs/screenshots/wpf-welcome.png), [desktop 
 1. Open SSMS and connect to `localhost` using **Windows Authentication**. Keep encryption enabled. If your local development instance presents an untrusted certificate, select **Trust Server Certificate** for that local connection.
 2. If `tamalito` does not exist, open [InicializaciónBaseDeDatos.sql](BD_Tamalito/Inicializaci%C3%B3nBaseDeDatos.sql) with **Ctrl+O** and execute the full script with **F5**. It creates the database, tables, relationships, and sample rows. Use a fresh local development database.
 3. Check **Messages** for errors, then right-click **Databases → Refresh**. Expand **tamalito → Tables** to see the six application tables.
-
-![Tamalito database schema showing the six tables and their relationships](BD_Tamalito/Diagrama_BD.png)
 
 ### 3. Configure both applications
 
@@ -51,17 +49,21 @@ Run this once in PowerShell. It saves the two connection strings as Windows user
 
 You can also set both values through **Edit environment variables for your account → User variables → New**. Restart Visual Studio and stop any existing IIS Express session so the next launch picks up the values. The strings above trust the SQL Server certificate for this local setup.
 
+Before launching either solution, restore NuGet packages in Visual Studio if prompted.
+
 ### 4. Launch the WPF desktop app
 
-1. Open [Tamalito.sln](TamalitoWPF/Tamalito.sln) in Visual Studio. Restore NuGet packages if prompted, then press **F5**.
+1. Open [Tamalito.sln](TamalitoWPF/Tamalito.sln) in Visual Studio and press **F5**.
 2. Select **Comenzar**. On a fresh seeded database, enter employee ID `1` and sample password `1`.
 3. Choose **Tomar Orden**, select products and quantities, and use **Confirmar compra** to save a test order.
 
 ### 5. Launch the web storefront
 
-1. Open [tamalitoWeb.sln](TamalitoWEB/tamalitoWeb/tamalitoWeb.sln), restore NuGet packages if prompted, select [IIS Express](docs/screenshots/setup-iis-express.png), and press **F5**.
-2. Open `https://localhost:44313/index.aspx`. Use the port shown in Visual Studio if yours differs. If the site root shows **HTTP 403.14**, append `/index.aspx`. In Solution Explorer, right-click `index.aspx` and choose **Set as Start Page** to make future launches open it directly.
+1. Open [tamalitoWeb.sln](TamalitoWEB/tamalitoWeb/tamalitoWeb.sln), select [IIS Express](docs/screenshots/setup-iis-express.png), and press **F5**.
+2. The start page is `index.aspx`. Open `https://localhost:44313/index.aspx` using your IIS Express port. In Solution Explorer, right-click `index.aspx` and choose **Set as Start Page** to open it automatically with F5.
 3. Register a demo customer using fictional data, then sign in with the assigned numeric ID. Choose quantities, click **Ver Carrito**, and confirm the purchase.
+
+If the site root returns **HTTP 403.14**, open `/index.aspx`. The IIS Express development certificate secures HTTPS between the browser and the web app. SQL Server certificate trust is configured separately in SSMS and in the database connection strings.
 
 ### 6. Verify both order flows
 
@@ -77,6 +79,12 @@ flowchart LR
     Web -->|"ADO.NET ODBC + Driver 18"| DB[("SQL Server<br/>tamalito")]
     Desktop -->|"ADO.NET SqlClient"| DB
 ~~~
+
+### Database schema
+
+![Tamalito database schema showing the six tables and their relationships](BD_Tamalito/Diagrama_BD.png)
+
+### Technologies
 
 | Technology | Role in this project |
 | --- | --- |
