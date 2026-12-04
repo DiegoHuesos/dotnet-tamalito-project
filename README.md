@@ -86,14 +86,17 @@ flowchart LR
 
 ### Technologies
 
+C# is the language used by both apps. .NET (pronounced “dotnet”) is Microsoft’s platform for running applications and providing libraries for tasks such as working with files and databases. Both apps target .NET Framework 4.7.2, the Windows framework used by this project. Modern .NET evolved from .NET Core. The repository’s dotnet prefix refers to the platform family.
+
 | Technology | Role in this project |
 | --- | --- |
-| **C# and .NET Framework 4.7.2** | Shared language and runtime target for both Windows solutions. |
-| **WPF, XAML, and Material Design** | XAML defines the desktop windows and controls. C# code-behind handles user actions. Material Design libraries style the UI. |
-| **ASP.NET Web Forms** | The `.aspx` pages define the storefront, account screens, and order form. Server-side C# handles page events and database access, while HTML, CSS, and JavaScript run in the browser. |
-| **IIS Express** | Local web server launched by Visual Studio to host the Web Forms app during development. |
-| **ADO.NET and ODBC** | WPF uses `System.Data.SqlClient`. Web Forms uses `System.Data.Odbc` with the Microsoft SQL Server ODBC driver. |
-| **SQL Server** | Stores customers, employees, products, orders, and order lines for both apps. |
+| **WPF (Windows Presentation Foundation)** | Builds the Windows desktop interface. XAML defines the windows and controls, Material Design libraries style them, and C# code-behind handles actions such as clicking a button. |
+| **ASP.NET Web Forms** | Builds the web storefront. The server runs C# page handlers for requests to the .aspx pages and sends generated HTML to the browser, where CSS and JavaScript handle presentation and interaction. |
+| **IIS Express** | Hosts the Web Forms app locally. Visual Studio starts it when you run the web project, and it receives HTTP or HTTPS requests from the browser. |
+| **ADO.NET, SqlClient, and ODBC** | ADO.NET provides the data access APIs. WPF uses System.Data.SqlClient to connect to SQL Server. Web Forms uses System.Data.Odbc with Microsoft ODBC Driver 18. ODBC stands for Open Database Connectivity. |
+| **SQL Server** | The shared database engine. It stores customers, employees, products, orders, and order line items. |
+
+When an employee confirms a purchase, the WPF button calls C# code that saves the order through SqlClient. On the web, the browser sends the request to IIS Express. Web Forms runs the C# handler, which saves the order through ODBC to the same SQL Server database.
 
 Source directories: [TamalitoWEB](TamalitoWEB/), [TamalitoWPF](TamalitoWPF/), and [BD_Tamalito](BD_Tamalito/).
 
