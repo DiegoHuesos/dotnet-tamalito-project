@@ -27,7 +27,9 @@ Additional views: [Desktop welcome](docs/screenshots/wpf-welcome.png), [desktop 
 
 1. Open SSMS and connect to `localhost` using **Windows Authentication**. Keep encryption enabled. If your local development instance presents an untrusted certificate, select **Trust Server Certificate** for that local connection.
 2. If `tamalito` does not exist, open [InicializaciónBaseDeDatos.sql](BD_Tamalito/Inicializaci%C3%B3nBaseDeDatos.sql) with **Ctrl+O** and execute the full script with **F5**. It creates the database, tables, relationships, and sample rows. Use a fresh local development database.
-3. Check **Messages** for errors, then right-click **Databases → Refresh**. Expand **tamalito → Tables** to see the six application tables. The [database schema diagram](BD_Tamalito/Diagrama_BD.png) shows their relationships.
+3. Check **Messages** for errors, then right-click **Databases → Refresh**. Expand **tamalito → Tables** to see the six application tables.
+
+![Tamalito database schema showing the six tables and their relationships](BD_Tamalito/Diagrama_BD.png)
 
 ### 3. Configure both applications
 
